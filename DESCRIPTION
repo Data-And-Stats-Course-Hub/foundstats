@@ -1,0 +1,20 @@
+Package: foundstats
+Type: Package
+Title: Functions for Foundations of Statistics (ITAO 20200)
+Version: 0.1.0
+Authors@R: c(
+    person("Josephine", "Sarpong Akosa", role = c("aut", "cre"),
+           email = "jakosa@nd.edu"))
+Description: Course functions for ITAO 20200, Foundations of
+    Statistics. Every function is written in base R so that updates to other
+    packages cannot change the output students see. Covers frequency tables,
+    crosstabulations, Pareto charts, descriptive statistics overall and by
+    group, Levene's test, correlation matrices, regression output and
+    collinearity diagnostics.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 3.5.0)
+Imports: stats, graphics
+Suggests: testthat (>= 3.0.0)
+Config/testthat/edition: 3
+RoxygenNote: 7.3.1

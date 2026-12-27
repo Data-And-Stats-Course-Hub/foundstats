@@ -53,8 +53,13 @@ number of x terms in the model (each dummy variable counts as one term).
 
 \emph{Model Summary}
 \itemize{
+\item \code{R}: how closely the predicted values of y from the model follow the
+actual values of y, measured as the correlation between the two. It
+runs from 0 (no relationship) to 1 (the predictions match y exactly)
+and is the square root of R-Squared. In simple linear regression it
+equals the size of the correlation between x and y, without its sign.
 \item \code{R-Squared}: the share of the variation in y explained by the model,
-SSR / SST. \code{R} is its square root.
+SSR / SST.
 \item \verb{Adj. R-Squared}: R-Squared adjusted for the number of x terms,
 1 - (1 - R-Squared) x (n - 1) / (n - k - 1). Use it to compare models
 with different numbers of x terms.
@@ -64,8 +69,12 @@ others; the squared prediction errors are added up (PRESS) and
 Pred R-Squared = 1 - PRESS / SST.
 \item \code{MSE}: the variance of the residuals, SSE / (n - k - 1). It equals the
 Residual Mean Square in the ANOVA table.
-\item \code{RMSE}: the square root of MSE, the typical size of a residual in the
-units of y.
+\item \code{RMSE}: the square root of MSE, also called the standard error of the
+estimate. It is roughly how far the actual values of y typically fall
+from the values the model predicts, in the same units as y. Smaller is
+better. For example, in \code{lm(mpg ~ wt, data = mtcars)}, RMSE = 3.046
+means the model's predicted fuel economy is typically off by about
+3 miles per gallon.
 \item \verb{Coef. Var}: RMSE as a percent of the mean of y.
 }
 

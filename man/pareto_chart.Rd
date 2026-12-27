@@ -13,8 +13,8 @@ pareto_chart(
 )
 }
 \arguments{
-\item{x}{A categorical variable (e.g. `BankSalaries$EducLev`) or a table
-of counts made with `table()`.}
+\item{x}{A categorical variable (e.g. \code{BankSalaries$EducLev}) or a table
+of counts made with \code{table()}.}
 
 \item{main}{Chart title.}
 
@@ -22,11 +22,11 @@ of counts made with `table()`.}
 
 \item{ylab}{Label for the y-axis.}
 
-\item{col}{Bar color (default `"red"`).}
+\item{col}{Bar color (default \code{"red"}).}
 }
 \value{
 The table behind the chart (frequency, cumulative frequency,
-  percent and cumulative percent), returned invisibly after printing.
+percent and cumulative percent), returned invisibly after printing.
 }
 \description{
 Draws a bar chart with the categories sorted from most to least frequent,

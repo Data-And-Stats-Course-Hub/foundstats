@@ -2,53 +2,126 @@
 % Please edit documentation in R/regression.R
 \name{reg_output}
 \alias{reg_output}
+\alias{print.reg_output}
 \alias{ols_regress_mod}
-\title{Regression output: Model Summary, ANOVA table and Parameter Estimates}
+\title{Regression Output for a Linear Model}
 \usage{
 reg_output(model, conf.level = 0.95)
+
+\method{print}{reg_output}(x, ...)
 
 ols_regress_mod(model, conf.level = 0.95)
 }
 \arguments{
-\item{model}{A regression model saved from `lm()`, e.g.
-`my_model <- lm(Price ~ SqrFoot, data = Housing)`.}
+\item{model}{an object of class \code{"lm"}: a regression model saved from
+\code{\link[=lm]{lm()}}, e.g. \code{my_model <- lm(Price ~ SqrFoot, data = Housing)}. The
+model must include an intercept and must not use weights.}
 
-\item{conf.level}{Confidence level for the coefficient intervals
-(default 0.95).}
+\item{conf.level}{confidence level for the confidence intervals of the
+coefficients. A number between 0 and 1; the default is 0.95.}
+
+\item{x}{an object of class \code{"reg_output"}, as returned by \code{reg_output()}.}
+
+\item{...}{further arguments passed to or from other methods (not used).}
 }
 \value{
-The numbers behind the printout, returned invisibly. Parts can be
-  pulled out by name, e.g. `result$rsq` or `result$coefficients`.
+\code{reg_output()} returns an object of class \code{"reg_output"}, printed
+as the three tables described above. An object of class \code{"reg_output"}
+is a list containing the following components:
+\item{r}{square root of R-Squared; correlation between the observed and
+predicted values of the response}
+\item{rsq}{coefficient of determination, R-Squared}
+\item{adjr}{adjusted R-Squared}
+\item{prsq}{predicted R-Squared}
+\item{rmse}{root mean square error}
+\item{mse}{mean square error; the residual mean square}
+\item{cv}{coefficient of variation (percent)}
+\item{ssr}{regression sum of squares}
+\item{sse}{error (residual) sum of squares}
+\item{sst}{total sum of squares}
+\item{df_model}{regression degrees of freedom}
+\item{df_error}{residual degrees of freedom}
+\item{df_total}{total degrees of freedom}
+\item{msr}{regression mean square}
+\item{f}{F statistic}
+\item{p}{p-value for the F statistic}
+\item{coefficients}{data frame with one row per term and the columns
+\code{Beta}, \code{Std.Error}, \code{Std.Beta}, \code{t}, \code{Sig}, \code{lower} and \code{upper}}
+\item{conf.level}{confidence level used for \code{lower} and \code{upper}}
+\item{n}{number of observations used to fit the model}
+\item{dependent}{character; name of the response variable}
+\item{predictors}{character vector; names of the predictor terms}
+\item{model}{the input model}
+
+\code{print()} returns its input \code{x} invisibly.
 }
 \description{
-Prints the three tables used in the course for a regression model saved
-from `lm()`. The layout follows the `olsrr` output students have seen
-before, but everything is computed in base R, so updates to other
-packages cannot change it.
+Prints the Model Summary, ANOVA table and Parameter Estimates for a
+regression model fitted with \code{\link[=lm]{lm()}}. Everything is computed in base R.
 
-`ols_regress_mod()` is the old name of `reg_output()`. It
-  gives the same output, so code sheets that use the old name keep
-  working (without needing the `olsrr` package).
+\code{ols_regress_mod()} is the earlier name of \code{reg_output()} and gives the
+same result.
 }
 \details{
-* **Model Summary**: R, R-Squared, Adj. R-Squared, Pred R-Squared, RMSE,
-  MSE and Coef. Var. The MSE is the Mean Square of the residuals in the
-  ANOVA table, and RMSE is its square root.
-* **ANOVA**: sums of squares, degrees of freedom, mean squares, the
-  overall (omnibus) F statistic and its p-value (Sig.).
-* **Parameter Estimates**: the estimated coefficients (Beta), standard
-  errors, standardized coefficients (Std. Beta), t statistics, p-values
-  (Sig) and confidence intervals (lower, upper).
+The printout has three tables.
+
+\strong{Model Summary.} \code{R} is the square root of R-Squared, the correlation
+between the observed and predicted values of the response.
+\code{R-Squared} = SSR / SST. \verb{Adj. R-Squared} = 1 - (1 - R-Squared)(n - 1) /
+(n - k - 1), where n is the number of observations and k the number of
+predictor terms. \verb{Pred R-Squared} = 1 - PRESS / SST, where PRESS is the
+sum of squared leave-one-out prediction errors. \code{MSE} = SSE / (n - k - 1),
+the same value as the Residual Mean Square in the ANOVA table, and
+\code{RMSE} is its square root. \verb{Coef. Var} = 100 x RMSE / mean of the
+response.
+
+\strong{ANOVA.} Sums of squares, degrees of freedom and mean squares for the
+regression, residual and total, with the overall F statistic for
+H0: all slope coefficients are 0, and its p-value (\code{Sig.}).
+
+\strong{Parameter Estimates.} For each term: the estimated coefficient
+(\code{Beta}), its standard error, the standardized coefficient (\verb{Std. Beta}),
+the t statistic for H0: coefficient = 0, its two-sided p-value (\code{Sig}),
+and the confidence interval (\code{lower}, \code{upper}) at level \code{conf.level}.
+\verb{Std. Beta} = Beta x (standard deviation of the x column) / (standard
+deviation of the response); it is blank for the intercept.
+
+Factor (qualitative) predictors are entered as dummy variables, one row
+per level other than the reference level. Rows with missing values are
+dropped by \code{\link[=lm]{lm()}} before the model is fitted.
 }
+\section{Interaction Terms}{
+
+For a model with interaction terms, \verb{Std. Beta} for an interaction uses
+the product column of the model matrix, in the same way as for any other
+term. A model gives the same \verb{Std. Beta} values whether it is written with
+\code{*} (e.g. \code{y ~ a * b}) or with \code{:} (e.g. \code{y ~ a + b + a:b}).
+}
+
 \examples{
 # mtcars is a data set that comes with R
 mpg_model <- lm(mpg ~ wt, data = mtcars)
 reg_output(mpg_model)
 
+# multiple regression
 mpg_model2 <- lm(mpg ~ wt + hp + disp, data = mtcars)
 reg_output(mpg_model2)
+
+# a qualitative predictor (am: 0 = automatic, 1 = manual)
+mtcars$am <- factor(mtcars$am, levels = c(0, 1),
+                    labels = c("Automatic", "Manual"))
+reg_output(lm(mpg ~ wt + am, data = mtcars))
+
+# 90\% confidence intervals
+reg_output(mpg_model2, conf.level = 0.90)
+
+# pull out parts of the result
+result <- reg_output(mpg_model2)
+result$rsq
+result$coefficients
 }
 \seealso{
-[vif_tol()] for collinearity diagnostics, `anova()` for the
-  partial F test.
+\code{\link[=lm]{lm()}} to fit the model; \code{\link[=vif_tol]{vif_tol()}} for collinearity
+diagnostics; \code{\link[=anova]{anova()}} for the partial F test comparing two models;
+\code{\link[=predict.lm]{predict.lm()}} for predictions; \code{\link[=cor_matrix]{cor_matrix()}} for correlations.
 }

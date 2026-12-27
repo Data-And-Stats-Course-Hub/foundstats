@@ -8,7 +8,7 @@ cor_matrix(data, digits_r = 3, digits_p = 4)
 }
 \arguments{
 \item{data}{A data set with only numeric columns, e.g.
-`Housing[, c("Price", "SqrFoot")]`.}
+\code{Housing[, c("Price", "SqrFoot")]}.}
 
 \item{digits_r}{Decimal places for the correlations (default 3).}
 
@@ -16,7 +16,7 @@ cor_matrix(data, digits_r = 3, digits_p = 4)
 }
 \value{
 The three parts, printed with plain headings. They can be pulled
-  out with `result$r`, `result$n` and `result$p`.
+out with \code{result$r}, \code{result$n} and \code{result$p}.
 }
 \description{
 Prints three parts: the correlation matrix (Pearson r), the sample size,

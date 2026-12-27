@@ -7,17 +7,17 @@
 levene_test(y, group, center = "mean")
 }
 \arguments{
-\item{y}{The numeric (dependent) variable, e.g. `BankSalaries$Salary`.}
+\item{y}{The numeric (dependent) variable, e.g. \code{BankSalaries$Salary}.}
 
 \item{group}{The grouping (independent) variable, e.g.
-`BankSalaries$Gender`.}
+\code{BankSalaries$Gender}.}
 
-\item{center}{`"mean"` (default) or `"median"`. Writing `center = mean`
-without quotes, as in the `car` package, also works.}
+\item{center}{\code{"mean"} (default) or \code{"median"}. Writing \code{center = mean}
+without quotes, as in the \code{car} package, also works.}
 }
 \value{
 An ANOVA-style table with the degrees of freedom, the F value and
-  its p-value (`Pr(>F)`).
+its p-value (\verb{Pr(>F)}).
 }
 \description{
 Tests H0: all groups have the same population variance, against Ha: at
@@ -27,9 +27,9 @@ versions.
 }
 \details{
 The test is a one-way ANOVA on the absolute distances of each value from
-its group mean (`center = "mean"`, the course default) or group median
-(`center = "median"`). The output has the same layout as
-`car::leveneTest()`.
+its group mean (\code{center = "mean"}, the course default) or group median
+(\code{center = "median"}). The output has the same layout as
+\code{car::leveneTest()}.
 }
 \examples{
 # mtcars is a data set that comes with R; am is 0 = automatic, 1 = manual

@@ -35,6 +35,13 @@ test_that("VIF and Tolerance match olsrr", {
   expect_equal(v$Variables, c("wt", "hp", "disp"))
 })
 
+test_that("reg_output() returns class reg_output with names of the variables", {
+  expect_s3_class(res, "reg_output")
+  expect_equal(res$dependent, "mpg")
+  expect_equal(res$predictors, c("wt", "hp", "disp"))
+  expect_identical(res$model, m)
+})
+
 test_that("ols_regress_mod() is the same as reg_output()", {
   expect_equal(unclass(ols_regress_mod(m)), unclass(res))
 })

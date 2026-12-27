@@ -7,19 +7,19 @@
 freq_table(x, sort = c("none", "decreasing", "increasing"), digits = 4)
 }
 \arguments{
-\item{x}{A variable, e.g. `BankSalaries$JobGrade`.}
+\item{x}{A variable, e.g. \code{BankSalaries$JobGrade}.}
 
-\item{sort}{How to order the categories: `"none"` (the order R uses, which
+\item{sort}{How to order the categories: \code{"none"} (the order R uses, which
 is alphabetical for text and the factor order for a factor),
-`"decreasing"` (most frequent first, as in a Pareto chart) or
-`"increasing"`.}
+\code{"decreasing"} (most frequent first, as in a Pareto chart) or
+\code{"increasing"}.}
 
 \item{digits}{Decimal places for the relative frequencies (default 4).
 Percents are shown with 2 fewer decimals.}
 }
 \value{
 A data frame (printed as a table). Missing values are left out,
-  with a message saying how many.
+with a message saying how many.
 }
 \description{
 Builds a complete frequency distribution in one step: frequency, relative
@@ -28,7 +28,7 @@ frequency, with a Total row.
 }
 \details{
 This is a shortcut. The same numbers come from the base R commands
-`table()`, `prop.table()`, `cumsum()` and `addmargins()`.
+\code{table()}, \code{prop.table()}, \code{cumsum()} and \code{addmargins()}.
 }
 \examples{
 # mtcars is a data set that comes with R; cyl = number of cylinders

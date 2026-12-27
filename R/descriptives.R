@@ -61,9 +61,9 @@ describe_vars <- function(data, digits = 2) {
 
 #' Descriptive statistics by group
 #'
-#' Gives the sample size, mean, standard deviation, median, minimum, maximum
-#' and standard error for a numeric variable within each group, in one table
-#' with one row per group.
+#' Gives the sample size, mean, standard deviation, median, minimum, maximum,
+#' range and standard error of the mean for a numeric variable within each
+#' group, in one table with one row per group.
 #'
 #' This replaces the long `by(..., function(x) {...})` code. The basic
 #' `by(y, group, mean)` command still works the same way.
@@ -95,7 +95,8 @@ describe_by <- function(y, group, digits = 2) {
   }
   pieces <- split(y, group, drop = TRUE)
   res <- t(vapply(pieces, fs_stats, numeric(8)))
-  res <- res[, c("n", "mean", "sd", "median", "min", "max", "se"), drop = FALSE]
+  res <- res[, c("n", "mean", "sd", "median", "min", "max", "range", "se"),
+             drop = FALSE]
   as.data.frame(round(res, digits))
 }
 

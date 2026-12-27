@@ -7,12 +7,12 @@
 vif_tol(model)
 }
 \arguments{
-\item{model}{A regression model saved from `lm()` with at least one
+\item{model}{A regression model saved from \code{lm()} with at least one
 x variable.}
 }
 \value{
 A data frame with one row per x variable: Variables, Tolerance
-  and VIF.
+and VIF.
 }
 \description{
 For each x variable in a regression model, Tolerance = 1 - R-squared from

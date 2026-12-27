@@ -10,16 +10,16 @@ Course functions for ITAO 20200. Every function uses base R
 only, so updates to other packages cannot change the output.
 }
 \details{
-**Tables and graphs:** [freq_table()], [crosstab()], [pareto_chart()]
+\strong{Tables and graphs:} \code{\link[=freq_table]{freq_table()}}, \code{\link[=crosstab]{crosstab()}}, \code{\link[=pareto_chart]{pareto_chart()}}
 
-**Descriptive statistics:** [describe_vars()], [describe_by()],
-[find_mode()]
+\strong{Descriptive statistics:} \code{\link[=describe_vars]{describe_vars()}}, \code{\link[=describe_by]{describe_by()}},
+\code{\link[=find_mode]{find_mode()}}
 
-**Hypothesis tests:** [levene_test()] (t tests and ANOVA use base R:
-`t.test()`, `aov()`, `TukeyHSD()`, `pairwise.t.test()`)
+\strong{Hypothesis tests:} \code{\link[=levene_test]{levene_test()}} (t tests and ANOVA use base R:
+\code{t.test()}, \code{aov()}, \code{TukeyHSD()}, \code{pairwise.t.test()})
 
-**Correlation and regression:** [cor_matrix()], [reg_output()],
-[vif_tol()]
+\strong{Correlation and regression:} \code{\link[=cor_matrix]{cor_matrix()}}, \code{\link[=reg_output]{reg_output()}},
+\code{\link[=vif_tol]{vif_tol()}}
 }
 \author{
 \strong{Maintainer}: Josephine Sarpong Akosa \email{jakosa@nd.edu}

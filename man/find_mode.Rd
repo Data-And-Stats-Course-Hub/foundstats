@@ -7,11 +7,11 @@
 find_mode(x)
 }
 \arguments{
-\item{x}{A variable, e.g. `BankSalaries$Salary`.}
+\item{x}{A variable, e.g. \code{BankSalaries$Salary}.}
 }
 \value{
 The mode(s). If every value occurs only once, there is no mode
-  and a message says so.
+and a message says so.
 }
 \description{
 Finds the most frequent value. If several values tie for most frequent,

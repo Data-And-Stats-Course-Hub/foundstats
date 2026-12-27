@@ -22,6 +22,8 @@ test_that("describe_by matches psych::describeBy", {
   expect_equal(d$sd, c(3.833966386, 6.166503809), tolerance = 1e-9)
   expect_equal(d$n, c(19, 13))
   expect_equal(rownames(d), c("Automatic", "Manual"))
+  expect_equal(d$range, c(14.0, 18.9))
+  expect_equal(names(d), c("n", "mean", "sd", "median", "min", "max", "range", "se"))
 })
 
 test_that("describe_vars counts only non-missing values", {

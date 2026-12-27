@@ -7,10 +7,10 @@
 describe_by(y, group, digits = 2)
 }
 \arguments{
-\item{y}{The numeric (dependent) variable, e.g. `BankSalaries$Salary`.}
+\item{y}{The numeric (dependent) variable, e.g. \code{BankSalaries$Salary}.}
 
 \item{group}{The grouping (independent) variable, e.g.
-`BankSalaries$Gender`.}
+\code{BankSalaries$Gender}.}
 
 \item{digits}{Decimal places (default 2).}
 }
@@ -18,13 +18,13 @@ describe_by(y, group, digits = 2)
 A data frame with one row per group.
 }
 \description{
-Gives the sample size, mean, standard deviation, median, minimum, maximum
-and standard error for a numeric variable within each group, in one table
-with one row per group.
+Gives the sample size, mean, standard deviation, median, minimum, maximum,
+range and standard error of the mean for a numeric variable within each
+group, in one table with one row per group.
 }
 \details{
-This replaces the long `by(..., function(x) {...})` code. The basic
-`by(y, group, mean)` command still works the same way.
+This replaces the long \code{by(..., function(x) {...})} code. The basic
+\code{by(y, group, mean)} command still works the same way.
 }
 \examples{
 # mtcars is a data set that comes with R; am is 0 = automatic, 1 = manual

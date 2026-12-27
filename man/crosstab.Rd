@@ -13,21 +13,21 @@ crosstab(
 )
 }
 \arguments{
-\item{row}{The variable for the rows, e.g. `StudentInfo$year`.}
+\item{row}{The variable for the rows, e.g. \code{StudentInfo$year}.}
 
-\item{col}{The variable for the columns, e.g. `StudentInfo$majors`.}
+\item{col}{The variable for the columns, e.g. \code{StudentInfo$majors}.}
 
-\item{percent}{What to show in the cells: `"none"` (counts), `"total"`
-(proportion of all observations), `"row"` (proportion of each row) or
-`"column"` (proportion of each column).}
+\item{percent}{What to show in the cells: \code{"none"} (counts), \code{"total"}
+(proportion of all observations), \code{"row"} (proportion of each row) or
+\code{"column"} (proportion of each column).}
 
-\item{totals}{Add row and column totals? (default `TRUE`)}
+\item{totals}{Add row and column totals? (default \code{TRUE})}
 
 \item{digits}{Decimal places for proportions (default 4).}
 }
 \value{
 A table. Rows or columns with missing values are left out, with a
-  message.
+message.
 }
 \description{
 Counts how often each combination of two categorical variables occurs,
@@ -36,7 +36,7 @@ of each row, or of each column.
 }
 \details{
 This is a shortcut. The same numbers come from the base R commands
-`table()`, `addmargins()` and `prop.table()`.
+\code{table()}, \code{addmargins()} and \code{prop.table()}.
 }
 \examples{
 # mtcars is a data set that comes with R

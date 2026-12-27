@@ -7,8 +7,8 @@
 describe_vars(data, digits = 2)
 }
 \arguments{
-\item{data}{One numeric variable (e.g. `Housing$Price`) or a data set with
-the variables to describe (e.g. `Housing[, c("Price", "SqrFoot")]`).
+\item{data}{One numeric variable (e.g. \code{Housing$Price}) or a data set with
+the variables to describe (e.g. \code{Housing[, c("Price", "SqrFoot")]}).
 Text and factor columns are skipped, with a message.}
 
 \item{digits}{Decimal places (default 2).}
@@ -21,7 +21,7 @@ Gives the sample size, mean, standard deviation, median, minimum, maximum,
 range and standard error of the mean, one row per variable.
 }
 \details{
-Missing values are handled correctly: `n` counts only the values that are
+Missing values are handled correctly: \code{n} counts only the values that are
 present, and the other statistics use those values only.
 }
 \examples{

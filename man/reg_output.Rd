@@ -3,14 +3,11 @@
 \name{reg_output}
 \alias{reg_output}
 \alias{print.reg_output}
-\alias{ols_regress_mod}
 \title{Regression Output Tables}
 \usage{
 reg_output(model, conf.level = 0.95)
 
 \method{print}{reg_output}(x, ...)
-
-ols_regress_mod(model, conf.level = 0.95)
 }
 \arguments{
 \item{model}{the regression model to report, saved from \code{\link[=lm]{lm()}}. For
@@ -101,13 +98,6 @@ deviation of y). It is left blank for the intercept. Dummy variables and
 interaction terms are treated like any other column of x values, so a
 model has the same Std. Beta values however its formula is written
 (\code{y ~ a * b} or \code{y ~ a + b + a:b}).
-}
-
-\section{Older code sheets}{
-
-\code{ols_regress_mod()} is kept as a second name for \code{reg_output()}, so code
-sheets written for the earlier sourced function still run after
-\code{library(foundstats)}.
 }
 
 \examples{

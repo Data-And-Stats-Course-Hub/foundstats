@@ -64,11 +64,6 @@
 #' model has the same Std. Beta values however its formula is written
 #' (`y ~ a * b` or `y ~ a + b + a:b`).
 #'
-#' @section Older code sheets:
-#' `ols_regress_mod()` is kept as a second name for `reg_output()`, so code
-#' sheets written for the earlier sourced function still run after
-#' `library(foundstats)`.
-#'
 #' @return A list of class `"reg_output"`. Printing it shows the three
 #'   tables. Each part can also be taken out by name, for example
 #'   `result$anova`:
@@ -277,7 +272,13 @@ print.reg_output <- function(x, ...) {
   invisible(x)
 }
 
-#' @rdname reg_output
+#' Alternative name for reg_output()
+#'
+#' Gives the same result as [reg_output()].
+#'
+#' @inheritParams reg_output
+#' @return The same as [reg_output()].
+#' @keywords internal
 #' @export
 ols_regress_mod <- function(model, conf.level = 0.95) {
   reg_output(model, conf.level = conf.level)

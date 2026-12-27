@@ -4,7 +4,7 @@
 \alias{reg_output}
 \alias{print.reg_output}
 \alias{ols_regress_mod}
-\title{Regression Output in the Course Format}
+\title{Regression Output Tables}
 \usage{
 reg_output(model, conf.level = 0.95)
 
@@ -44,10 +44,9 @@ term, with columns \code{Beta}, \code{Std.Error}, \code{Std.Beta}, \code{t}, \co
 \item{model}{the \code{\link[=lm]{lm()}} model that was supplied}
 }
 \description{
-Takes a regression model fitted with \code{\link[=lm]{lm()}} and prints the three tables
-used in ITAO 20200 to interpret a regression: the Model Summary, the
-ANOVA table and the Parameter Estimates. All calculations use base R
-only.
+Takes a regression model fitted with \code{\link[=lm]{lm()}} and prints three tables for
+interpreting it: the Model Summary, the ANOVA table and the Parameter
+Estimates. All calculations use base R only.
 }
 \details{
 \strong{Reading the output}

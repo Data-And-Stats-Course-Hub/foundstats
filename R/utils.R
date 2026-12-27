@@ -1,4 +1,4 @@
-# Internal helpers (not shown to students) ------------------------------------
+# Internal helpers (not exported) ------------------------------------
 
 # Stop with a plain-language message, without the "Error in f(x):" prefix
 fs_stop <- function(...) stop(paste0(...), call. = FALSE)

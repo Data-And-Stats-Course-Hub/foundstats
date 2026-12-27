@@ -27,7 +27,7 @@ versions.
 }
 \details{
 The test is a one-way ANOVA on the absolute distances of each value from
-its group mean (\code{center = "mean"}, the course default) or group median
+its group mean (\code{center = "mean"}, the default) or group median
 (\code{center = "median"}). The output has the same layout as
 \code{car::leveneTest()}.
 }

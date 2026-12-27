@@ -4,9 +4,9 @@
 \name{foundstats-package}
 \alias{foundstats}
 \alias{foundstats-package}
-\title{foundstats: Functions for Foundations of Statistics}
+\title{foundstats: Base R Functions for Teaching Introductory Statistics}
 \description{
-Course functions for ITAO 20200. Every function uses base R
+Functions for teaching introductory statistics. Every function uses base R
 only, so updates to other packages cannot change the output.
 }
 \details{

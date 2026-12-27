@@ -1,6 +1,7 @@
 # foundstats
 
-Course functions for **ITAO 20200: Foundations of Statistics**.
+Base R functions for teaching **introductory statistics**: frequency tables,
+descriptive statistics, Levene's test, correlation and regression output.
 
 Every function is written in base R. Nothing depends on psych, olsrr, car,
 qcc or epiDisplay, so updates to those packages can no longer change what
@@ -53,7 +54,7 @@ describeBy(bank$Salary, bank$Gender, fast = TRUE)
 library(car)
 leveneTest(y = bank$Salary, group = bank$Gender, center = mean)
 library(olsrr)
-source("https://data-and-stats-course-hub.github.io/ITAO-20200/R-Guides-and-Codes/ols_regress_mod.R")
+source("ols_regress_mod.R")   # a separately sourced fix-up function
 ols_regress_mod(model)
 ols_vif_tol(model)
 
@@ -65,18 +66,17 @@ reg_output(model)
 vif_tol(model)
 ```
 
-`ols_regress_mod()` is kept as another name for `reg_output()`, so old code
-sheets work once `library(olsrr)` and the `source()` line are replaced by
-`library(foundstats)`.
+`ols_regress_mod()` is kept as another name for `reg_output()`, so code
+written for a sourced `ols_regress_mod()` works once `library(olsrr)` and the
+`source()` line are replaced by `library(foundstats)`.
 
 ## For instructors
 
-* **Versions.** Tag one release per semester (e.g. `v0.1.0`) and do not
-  change it during the semester. Students install that exact file.
+* **Versions.** Use one release per term (e.g. `v0.1.0`) and do not change
+  it during the term. Students install that exact file.
 * **Tests.** `tests/testthat/` checks every function against known answers
-  (olsrr, car and psych results on the course data). Run
+  (olsrr, car and psych results on R's built-in `mtcars` data). Run
   `devtools::test()` before releasing a new version. If a change alters
   any output, a test fails.
-* **Datasets.** Course datasets are not in this version. They will be
-  added once the source of each one is confirmed. Textbook datasets stay
-  out of the package.
+* **Datasets.** This version has no datasets. Examples use data sets that
+  come with R, such as `mtcars`.

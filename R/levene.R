@@ -6,7 +6,7 @@
 #' versions.
 #'
 #' The test is a one-way ANOVA on the absolute distances of each value from
-#' its group mean (`center = "mean"`, the course default) or group median
+#' its group mean (`center = "mean"`, the default) or group median
 #' (`center = "median"`). The output has the same layout as
 #' `car::leveneTest()`.
 #'

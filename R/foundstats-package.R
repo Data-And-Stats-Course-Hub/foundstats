@@ -1,6 +1,6 @@
-#' foundstats: Functions for Foundations of Statistics
+#' foundstats: Base R Functions for Teaching Introductory Statistics
 #'
-#' Course functions for ITAO 20200. Every function uses base R
+#' Functions for teaching introductory statistics. Every function uses base R
 #' only, so updates to other packages cannot change the output.
 #'
 #' **Tables and graphs:** [freq_table()], [crosstab()], [pareto_chart()]

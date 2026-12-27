@@ -1,10 +1,9 @@
-#' Regression Output in the Course Format
+#' Regression Output Tables
 #'
 #' @description
-#' Takes a regression model fitted with [lm()] and prints the three tables
-#' used in ITAO 20200 to interpret a regression: the Model Summary, the
-#' ANOVA table and the Parameter Estimates. All calculations use base R
-#' only.
+#' Takes a regression model fitted with [lm()] and prints three tables for
+#' interpreting it: the Model Summary, the ANOVA table and the Parameter
+#' Estimates. All calculations use base R only.
 #'
 #' @param model the regression model to report, saved from [lm()]. For
 #'   example, `my_model <- lm(Price ~ SqrFoot, data = Housing)`. The model

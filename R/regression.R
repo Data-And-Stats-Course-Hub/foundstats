@@ -1,108 +1,119 @@
-#' Regression Output for a Linear Model
+#' Regression Output in the Course Format
 #'
 #' @description
-#' Prints the Model Summary, ANOVA table and Parameter Estimates for a
-#' regression model fitted with [lm()]. Everything is computed in base R.
+#' Takes a regression model fitted with [lm()] and prints the three tables
+#' used in ITAO 20200 to interpret a regression: the Model Summary, the
+#' ANOVA table and the Parameter Estimates. All calculations use base R
+#' only.
 #'
-#' `ols_regress_mod()` is the earlier name of `reg_output()` and gives the
-#' same result.
-#'
-#' @param model an object of class `"lm"`: a regression model saved from
-#'   [lm()], e.g. `my_model <- lm(Price ~ SqrFoot, data = Housing)`. The
-#'   model must include an intercept and must not use weights.
-#' @param conf.level confidence level for the confidence intervals of the
-#'   coefficients. A number between 0 and 1; the default is 0.95.
-#' @param x an object of class `"reg_output"`, as returned by `reg_output()`.
-#' @param ... further arguments passed to or from other methods (not used).
+#' @param model the regression model to report, saved from [lm()]. For
+#'   example, `my_model <- lm(Price ~ SqrFoot, data = Housing)`. The model
+#'   needs an intercept, and weighted models are not supported.
+#' @param conf.level the confidence level for the intervals around each
+#'   coefficient, as a proportion. Defaults to 0.95 (95% intervals).
+#' @param x the result of `reg_output()`, to print.
+#' @param ... not used; included because `print()` methods require it.
 #'
 #' @details
-#' The printout has three tables.
+#' **Reading the output**
 #'
-#' **Model Summary.** `R` is the square root of R-Squared, the correlation
-#' between the observed and predicted values of the response.
-#' `R-Squared` = SSR / SST. `Adj. R-Squared` = 1 - (1 - R-Squared)(n - 1) /
-#' (n - k - 1), where n is the number of observations and k the number of
-#' predictor terms. `Pred R-Squared` = 1 - PRESS / SST, where PRESS is the
-#' sum of squared leave-one-out prediction errors. `MSE` = SSE / (n - k - 1),
-#' the same value as the Residual Mean Square in the ANOVA table, and
-#' `RMSE` is its square root. `Coef. Var` = 100 x RMSE / mean of the
-#' response.
+#' In the formulas below, n is the number of observations and k is the
+#' number of x terms in the model (each dummy variable counts as one term).
 #'
-#' **ANOVA.** Sums of squares, degrees of freedom and mean squares for the
-#' regression, residual and total, with the overall F statistic for
-#' H0: all slope coefficients are 0, and its p-value (`Sig.`).
+#' *Model Summary*
+#' * `R-Squared`: the share of the variation in y explained by the model,
+#'   SSR / SST. `R` is its square root.
+#' * `Adj. R-Squared`: R-Squared adjusted for the number of x terms,
+#'   1 - (1 - R-Squared) x (n - 1) / (n - k - 1). Use it to compare models
+#'   with different numbers of x terms.
+#' * `Pred R-Squared`: how well the model predicts observations it was not
+#'   fitted to. Each observation is left out in turn and predicted from the
+#'   others; the squared prediction errors are added up (PRESS) and
+#'   Pred R-Squared = 1 - PRESS / SST.
+#' * `MSE`: the variance of the residuals, SSE / (n - k - 1). It equals the
+#'   Residual Mean Square in the ANOVA table.
+#' * `RMSE`: the square root of MSE, the typical size of a residual in the
+#'   units of y.
+#' * `Coef. Var`: RMSE as a percent of the mean of y.
 #'
-#' **Parameter Estimates.** For each term: the estimated coefficient
-#' (`Beta`), its standard error, the standardized coefficient (`Std. Beta`),
-#' the t statistic for H0: coefficient = 0, its two-sided p-value (`Sig`),
-#' and the confidence interval (`lower`, `upper`) at level `conf.level`.
-#' `Std. Beta` = Beta x (standard deviation of the x column) / (standard
-#' deviation of the response); it is blank for the intercept.
+#' *ANOVA*
 #'
-#' Factor (qualitative) predictors are entered as dummy variables, one row
-#' per level other than the reference level. Rows with missing values are
-#' dropped by [lm()] before the model is fitted.
+#' Splits the total variation in y (SST) into the part the model explains
+#' (SSR, Regression) and the part it does not (SSE, Residual), each with its
+#' degrees of freedom (k, n - k - 1 and n - 1) and mean square. `F` = MSR /
+#' MSE tests whether the model as a whole is useful (H0: every slope is 0),
+#' and `Sig.` is its p-value.
 #'
-#' @section Interaction Terms:
-#' For a model with interaction terms, `Std. Beta` for an interaction uses
-#' the product column of the model matrix, in the same way as for any other
-#' term. A model gives the same `Std. Beta` values whether it is written with
-#' `*` (e.g. `y ~ a * b`) or with `:` (e.g. `y ~ a + b + a:b`).
+#' *Parameter Estimates*
 #'
-#' @return `reg_output()` returns an object of class `"reg_output"`, printed
-#'   as the three tables described above. An object of class `"reg_output"`
-#'   is a list containing the following components:
-#' \item{r}{square root of R-Squared; correlation between the observed and
-#'   predicted values of the response}
-#' \item{rsq}{coefficient of determination, R-Squared}
-#' \item{adjr}{adjusted R-Squared}
-#' \item{prsq}{predicted R-Squared}
-#' \item{rmse}{root mean square error}
-#' \item{mse}{mean square error; the residual mean square}
-#' \item{cv}{coefficient of variation (percent)}
-#' \item{ssr}{regression sum of squares}
-#' \item{sse}{error (residual) sum of squares}
-#' \item{sst}{total sum of squares}
-#' \item{df_model}{regression degrees of freedom}
-#' \item{df_error}{residual degrees of freedom}
-#' \item{df_total}{total degrees of freedom}
-#' \item{msr}{regression mean square}
-#' \item{f}{F statistic}
-#' \item{p}{p-value for the F statistic}
-#' \item{coefficients}{data frame with one row per term and the columns
-#'   `Beta`, `Std.Error`, `Std.Beta`, `t`, `Sig`, `lower` and `upper`}
-#' \item{conf.level}{confidence level used for `lower` and `upper`}
-#' \item{n}{number of observations used to fit the model}
-#' \item{dependent}{character; name of the response variable}
-#' \item{predictors}{character vector; names of the predictor terms}
-#' \item{model}{the input model}
+#' One row per term. `Beta` is the estimated coefficient and `Std. Error`
+#' its standard error. `t` = Beta / Std. Error tests H0: this coefficient
+#' is 0, and `Sig` is the two-sided p-value. `lower` and `upper` give the
+#' confidence interval at the level set by `conf.level`.
 #'
-#'   `print()` returns its input `x` invisibly.
+#' A qualitative x variable stored as a factor appears as one dummy row per
+#' category except its reference category. Use [relevel()] to change the
+#' reference category. Rows of data with a missing value in any variable of
+#' the model are left out by [lm()] before fitting.
 #'
-#' @seealso [lm()] to fit the model; [vif_tol()] for collinearity
-#'   diagnostics; [anova()] for the partial F test comparing two models;
-#'   [predict.lm()] for predictions; [cor_matrix()] for correlations.
+#' @section Standardized coefficients (Std. Beta):
+#' `Std. Beta` puts the slopes on a common scale so they can be compared
+#' across x variables measured in different units:
+#' Std. Beta = Beta x (standard deviation of that x column) / (standard
+#' deviation of y). It is left blank for the intercept. Dummy variables and
+#' interaction terms are treated like any other column of x values, so a
+#' model has the same Std. Beta values however its formula is written
+#' (`y ~ a * b` or `y ~ a + b + a:b`).
+#'
+#' @section Older code sheets:
+#' `ols_regress_mod()` is kept as a second name for `reg_output()`, so code
+#' sheets written for the earlier sourced function still run after
+#' `library(foundstats)`.
+#'
+#' @return A list of class `"reg_output"`. Printing it shows the three
+#'   tables. Each part can also be taken out by name, for example
+#'   `result$anova`:
+#' \item{model_summary}{named numbers for the Model Summary: `R`,
+#'   `R_Squared`, `Adj_R_Squared`, `Pred_R_Squared`, `RMSE`, `MSE` and
+#'   `Coef_Var`}
+#' \item{anova}{the ANOVA table as a data frame, with rows `Regression`,
+#'   `Residual` and `Total` and columns `Sum_of_Squares`, `DF`,
+#'   `Mean_Square`, `F` and `Sig`}
+#' \item{coefficients}{the Parameter Estimates as a data frame, one row per
+#'   term, with columns `Beta`, `Std.Error`, `Std.Beta`, `t`, `Sig`,
+#'   `lower` and `upper`}
+#' \item{conf_level}{the confidence level used for `lower` and `upper`}
+#' \item{n_obs}{the number of observations the model was fitted to}
+#' \item{response}{the name of the y variable}
+#' \item{predictors}{the x terms as written in the model formula}
+#' \item{model}{the [lm()] model that was supplied}
+#'
+#' @seealso [lm()] to fit a model, [vif_tol()] to check multicollinearity,
+#'   [anova()] to compare a reduced and a full model (partial F test),
+#'   [predict()] for predictions, and [cor_matrix()] for correlations.
 #'
 #' @examples
 #' # mtcars is a data set that comes with R
+#' # Simple linear regression: fuel economy (mpg) and car weight (wt)
 #' mpg_model <- lm(mpg ~ wt, data = mtcars)
 #' reg_output(mpg_model)
 #'
-#' # multiple regression
+#' # Multiple regression
 #' mpg_model2 <- lm(mpg ~ wt + hp + disp, data = mtcars)
 #' reg_output(mpg_model2)
 #'
-#' # a qualitative predictor (am: 0 = automatic, 1 = manual)
+#' # A qualitative x variable (am: 0 = automatic, 1 = manual)
 #' mtcars$am <- factor(mtcars$am, levels = c(0, 1),
 #'                     labels = c("Automatic", "Manual"))
 #' reg_output(lm(mpg ~ wt + am, data = mtcars))
 #'
-#' # 90% confidence intervals
+#' # 90% confidence intervals instead of 95%
 #' reg_output(mpg_model2, conf.level = 0.90)
 #'
-#' # pull out parts of the result
+#' # Save the output to use one table or number later
 #' result <- reg_output(mpg_model2)
-#' result$rsq
+#' result$model_summary["Adj_R_Squared"]
+#' result$anova
 #' result$coefficients
 #' @export
 reg_output <- function(model, conf.level = 0.95) {
@@ -164,15 +175,25 @@ reg_output <- function(model, conf.level = 0.95) {
   coefs <- data.frame(Beta = betas, Std.Error = se, Std.Beta = sbeta,
                       t = tv, Sig = pv, lower = ci[, 1], upper = ci[, 2])
 
-  out <- list(r = sqrt(rsq), rsq = rsq, adjr = adjr, prsq = prsq,
-              rmse = rmse, mse = mse, cv = cv,
-              ssr = ssr, sse = sse, sst = sst,
-              df_model = df_model, df_error = df_error, df_total = df_total,
-              msr = msr, f = f, p = p_f,
-              coefficients = coefs, conf.level = conf.level, n = n,
-              dependent = deparse(stats::formula(model)[[2]]),
-              predictors = attr(model$terms, "term.labels"),
-              model = model)
+  out <- list(
+    model_summary = c(R = sqrt(rsq), R_Squared = rsq, Adj_R_Squared = adjr,
+                      Pred_R_Squared = prsq, RMSE = rmse, MSE = mse,
+                      Coef_Var = cv),
+    anova = data.frame(
+      Sum_of_Squares = c(ssr, sse, sst),
+      DF = c(df_model, df_error, df_total),
+      Mean_Square = c(msr, mse, NA),
+      F = c(f, NA, NA),
+      Sig = c(p_f, NA, NA),
+      row.names = c("Regression", "Residual", "Total")
+    ),
+    coefficients = coefs,
+    conf_level = conf.level,
+    n_obs = n,
+    response = deparse(stats::formula(model)[[2]]),
+    predictors = attr(model$terms, "term.labels"),
+    model = model
+  )
   class(out) <- "reg_output"
   out
 }
@@ -184,9 +205,11 @@ print.reg_output <- function(x, ...) {
 
   # ---- Model Summary -------------------------------------------------------
   a <- c("R", "R-Squared", "Adj. R-Squared", "Pred R-Squared")
-  b <- c(fs_num(x$r), fs_num(x$rsq), fs_num(x$adjr), fs_num(x$prsq))
+  ms_ <- x$model_summary
+  b <- c(fs_num(ms_[["R"]]), fs_num(ms_[["R_Squared"]]),
+         fs_num(ms_[["Adj_R_Squared"]]), fs_num(ms_[["Pred_R_Squared"]]))
   d <- c("RMSE", "MSE", "Coef. Var", "")
-  e <- c(fs_num(x$rmse), fs_num(x$mse), fs_num(x$cv), "")
+  e <- c(fs_num(ms_[["RMSE"]]), fs_num(ms_[["MSE"]]), fs_num(ms_[["Coef_Var"]]), "")
   w1 <- max(nchar(a)); w2 <- max(nchar(b)); w3 <- max(nchar(d)); w4 <- max(nchar(e))
   w5 <- w1 + w2 + w3 + w4 + 28
   cat(fs_centre("Model Summary", w5), "\n")
@@ -199,11 +222,12 @@ print.reg_output <- function(x, ...) {
   cat(" RMSE: Root Mean Square Error", "\n", "MSE: Mean Square Error", "\n\n")
 
   # ---- ANOVA ---------------------------------------------------------------
-  ss <- c(fs_num(x$ssr), fs_num(x$sse), fs_num(x$sst))
-  dfs <- c(x$df_model, x$df_error, x$df_total)
-  ms <- c(fs_num(x$msr), fs_num(x$mse))
-  fv <- fs_num(x$f)
-  pf <- fs_num(x$p, 4)
+  av <- x$anova
+  ss <- fs_num(av$Sum_of_Squares)
+  dfs <- av$DF
+  ms <- fs_num(av$Mean_Square[1:2])
+  fv <- fs_num(av$F[1])
+  pf <- fs_num(av$Sig[1], 4)
   w7 <- nchar("Regression"); w8 <- max(nchar(c("Squares", ss)))
   w9 <- max(nchar(c("DF", dfs))); w10 <- max(nchar(c("Mean Square", ms)))
   w11 <- max(nchar(c("F", fv))); w12 <- max(nchar(c("Sig.", pf)))

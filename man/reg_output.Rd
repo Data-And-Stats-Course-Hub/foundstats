@@ -4,7 +4,7 @@
 \alias{reg_output}
 \alias{print.reg_output}
 \alias{ols_regress_mod}
-\title{Regression Output for a Linear Model}
+\title{Regression Output in the Course Format}
 \usage{
 reg_output(model, conf.level = 0.95)
 
@@ -13,115 +13,130 @@ reg_output(model, conf.level = 0.95)
 ols_regress_mod(model, conf.level = 0.95)
 }
 \arguments{
-\item{model}{an object of class \code{"lm"}: a regression model saved from
-\code{\link[=lm]{lm()}}, e.g. \code{my_model <- lm(Price ~ SqrFoot, data = Housing)}. The
-model must include an intercept and must not use weights.}
+\item{model}{the regression model to report, saved from \code{\link[=lm]{lm()}}. For
+example, \code{my_model <- lm(Price ~ SqrFoot, data = Housing)}. The model
+needs an intercept, and weighted models are not supported.}
 
-\item{conf.level}{confidence level for the confidence intervals of the
-coefficients. A number between 0 and 1; the default is 0.95.}
+\item{conf.level}{the confidence level for the intervals around each
+coefficient, as a proportion. Defaults to 0.95 (95\% intervals).}
 
-\item{x}{an object of class \code{"reg_output"}, as returned by \code{reg_output()}.}
+\item{x}{the result of \code{reg_output()}, to print.}
 
-\item{...}{further arguments passed to or from other methods (not used).}
+\item{...}{not used; included because \code{print()} methods require it.}
 }
 \value{
-\code{reg_output()} returns an object of class \code{"reg_output"}, printed
-as the three tables described above. An object of class \code{"reg_output"}
-is a list containing the following components:
-\item{r}{square root of R-Squared; correlation between the observed and
-predicted values of the response}
-\item{rsq}{coefficient of determination, R-Squared}
-\item{adjr}{adjusted R-Squared}
-\item{prsq}{predicted R-Squared}
-\item{rmse}{root mean square error}
-\item{mse}{mean square error; the residual mean square}
-\item{cv}{coefficient of variation (percent)}
-\item{ssr}{regression sum of squares}
-\item{sse}{error (residual) sum of squares}
-\item{sst}{total sum of squares}
-\item{df_model}{regression degrees of freedom}
-\item{df_error}{residual degrees of freedom}
-\item{df_total}{total degrees of freedom}
-\item{msr}{regression mean square}
-\item{f}{F statistic}
-\item{p}{p-value for the F statistic}
-\item{coefficients}{data frame with one row per term and the columns
-\code{Beta}, \code{Std.Error}, \code{Std.Beta}, \code{t}, \code{Sig}, \code{lower} and \code{upper}}
-\item{conf.level}{confidence level used for \code{lower} and \code{upper}}
-\item{n}{number of observations used to fit the model}
-\item{dependent}{character; name of the response variable}
-\item{predictors}{character vector; names of the predictor terms}
-\item{model}{the input model}
-
-\code{print()} returns its input \code{x} invisibly.
+A list of class \code{"reg_output"}. Printing it shows the three
+tables. Each part can also be taken out by name, for example
+\code{result$anova}:
+\item{model_summary}{named numbers for the Model Summary: \code{R},
+\code{R_Squared}, \code{Adj_R_Squared}, \code{Pred_R_Squared}, \code{RMSE}, \code{MSE} and
+\code{Coef_Var}}
+\item{anova}{the ANOVA table as a data frame, with rows \code{Regression},
+\code{Residual} and \code{Total} and columns \code{Sum_of_Squares}, \code{DF},
+\code{Mean_Square}, \code{F} and \code{Sig}}
+\item{coefficients}{the Parameter Estimates as a data frame, one row per
+term, with columns \code{Beta}, \code{Std.Error}, \code{Std.Beta}, \code{t}, \code{Sig},
+\code{lower} and \code{upper}}
+\item{conf_level}{the confidence level used for \code{lower} and \code{upper}}
+\item{n_obs}{the number of observations the model was fitted to}
+\item{response}{the name of the y variable}
+\item{predictors}{the x terms as written in the model formula}
+\item{model}{the \code{\link[=lm]{lm()}} model that was supplied}
 }
 \description{
-Prints the Model Summary, ANOVA table and Parameter Estimates for a
-regression model fitted with \code{\link[=lm]{lm()}}. Everything is computed in base R.
-
-\code{ols_regress_mod()} is the earlier name of \code{reg_output()} and gives the
-same result.
+Takes a regression model fitted with \code{\link[=lm]{lm()}} and prints the three tables
+used in ITAO 20200 to interpret a regression: the Model Summary, the
+ANOVA table and the Parameter Estimates. All calculations use base R
+only.
 }
 \details{
-The printout has three tables.
+\strong{Reading the output}
 
-\strong{Model Summary.} \code{R} is the square root of R-Squared, the correlation
-between the observed and predicted values of the response.
-\code{R-Squared} = SSR / SST. \verb{Adj. R-Squared} = 1 - (1 - R-Squared)(n - 1) /
-(n - k - 1), where n is the number of observations and k the number of
-predictor terms. \verb{Pred R-Squared} = 1 - PRESS / SST, where PRESS is the
-sum of squared leave-one-out prediction errors. \code{MSE} = SSE / (n - k - 1),
-the same value as the Residual Mean Square in the ANOVA table, and
-\code{RMSE} is its square root. \verb{Coef. Var} = 100 x RMSE / mean of the
-response.
+In the formulas below, n is the number of observations and k is the
+number of x terms in the model (each dummy variable counts as one term).
 
-\strong{ANOVA.} Sums of squares, degrees of freedom and mean squares for the
-regression, residual and total, with the overall F statistic for
-H0: all slope coefficients are 0, and its p-value (\code{Sig.}).
-
-\strong{Parameter Estimates.} For each term: the estimated coefficient
-(\code{Beta}), its standard error, the standardized coefficient (\verb{Std. Beta}),
-the t statistic for H0: coefficient = 0, its two-sided p-value (\code{Sig}),
-and the confidence interval (\code{lower}, \code{upper}) at level \code{conf.level}.
-\verb{Std. Beta} = Beta x (standard deviation of the x column) / (standard
-deviation of the response); it is blank for the intercept.
-
-Factor (qualitative) predictors are entered as dummy variables, one row
-per level other than the reference level. Rows with missing values are
-dropped by \code{\link[=lm]{lm()}} before the model is fitted.
+\emph{Model Summary}
+\itemize{
+\item \code{R-Squared}: the share of the variation in y explained by the model,
+SSR / SST. \code{R} is its square root.
+\item \verb{Adj. R-Squared}: R-Squared adjusted for the number of x terms,
+1 - (1 - R-Squared) x (n - 1) / (n - k - 1). Use it to compare models
+with different numbers of x terms.
+\item \verb{Pred R-Squared}: how well the model predicts observations it was not
+fitted to. Each observation is left out in turn and predicted from the
+others; the squared prediction errors are added up (PRESS) and
+Pred R-Squared = 1 - PRESS / SST.
+\item \code{MSE}: the variance of the residuals, SSE / (n - k - 1). It equals the
+Residual Mean Square in the ANOVA table.
+\item \code{RMSE}: the square root of MSE, the typical size of a residual in the
+units of y.
+\item \verb{Coef. Var}: RMSE as a percent of the mean of y.
 }
-\section{Interaction Terms}{
 
-For a model with interaction terms, \verb{Std. Beta} for an interaction uses
-the product column of the model matrix, in the same way as for any other
-term. A model gives the same \verb{Std. Beta} values whether it is written with
-\code{*} (e.g. \code{y ~ a * b}) or with \code{:} (e.g. \code{y ~ a + b + a:b}).
+\emph{ANOVA}
+
+Splits the total variation in y (SST) into the part the model explains
+(SSR, Regression) and the part it does not (SSE, Residual), each with its
+degrees of freedom (k, n - k - 1 and n - 1) and mean square. \code{F} = MSR /
+MSE tests whether the model as a whole is useful (H0: every slope is 0),
+and \code{Sig.} is its p-value.
+
+\emph{Parameter Estimates}
+
+One row per term. \code{Beta} is the estimated coefficient and \verb{Std. Error}
+its standard error. \code{t} = Beta / Std. Error tests H0: this coefficient
+is 0, and \code{Sig} is the two-sided p-value. \code{lower} and \code{upper} give the
+confidence interval at the level set by \code{conf.level}.
+
+A qualitative x variable stored as a factor appears as one dummy row per
+category except its reference category. Use \code{\link[=relevel]{relevel()}} to change the
+reference category. Rows of data with a missing value in any variable of
+the model are left out by \code{\link[=lm]{lm()}} before fitting.
+}
+\section{Standardized coefficients (Std. Beta)}{
+
+\verb{Std. Beta} puts the slopes on a common scale so they can be compared
+across x variables measured in different units:
+Std. Beta = Beta x (standard deviation of that x column) / (standard
+deviation of y). It is left blank for the intercept. Dummy variables and
+interaction terms are treated like any other column of x values, so a
+model has the same Std. Beta values however its formula is written
+(\code{y ~ a * b} or \code{y ~ a + b + a:b}).
+}
+
+\section{Older code sheets}{
+
+\code{ols_regress_mod()} is kept as a second name for \code{reg_output()}, so code
+sheets written for the earlier sourced function still run after
+\code{library(foundstats)}.
 }
 
 \examples{
 # mtcars is a data set that comes with R
+# Simple linear regression: fuel economy (mpg) and car weight (wt)
 mpg_model <- lm(mpg ~ wt, data = mtcars)
 reg_output(mpg_model)
 
-# multiple regression
+# Multiple regression
 mpg_model2 <- lm(mpg ~ wt + hp + disp, data = mtcars)
 reg_output(mpg_model2)
 
-# a qualitative predictor (am: 0 = automatic, 1 = manual)
+# A qualitative x variable (am: 0 = automatic, 1 = manual)
 mtcars$am <- factor(mtcars$am, levels = c(0, 1),
                     labels = c("Automatic", "Manual"))
 reg_output(lm(mpg ~ wt + am, data = mtcars))
 
-# 90\% confidence intervals
+# 90\% confidence intervals instead of 95\%
 reg_output(mpg_model2, conf.level = 0.90)
 
-# pull out parts of the result
+# Save the output to use one table or number later
 result <- reg_output(mpg_model2)
-result$rsq
+result$model_summary["Adj_R_Squared"]
+result$anova
 result$coefficients
 }
 \seealso{
-\code{\link[=lm]{lm()}} to fit the model; \code{\link[=vif_tol]{vif_tol()}} for collinearity
-diagnostics; \code{\link[=anova]{anova()}} for the partial F test comparing two models;
-\code{\link[=predict.lm]{predict.lm()}} for predictions; \code{\link[=cor_matrix]{cor_matrix()}} for correlations.
+\code{\link[=lm]{lm()}} to fit a model, \code{\link[=vif_tol]{vif_tol()}} to check multicollinearity,
+\code{\link[=anova]{anova()}} to compare a reduced and a full model (partial F test),
+\code{\link[=predict]{predict()}} for predictions, and \code{\link[=cor_matrix]{cor_matrix()}} for correlations.
 }

@@ -4,17 +4,22 @@ m <- lm(mpg ~ wt + hp + disp, data = mtcars)
 res <- reg_output(m)
 
 test_that("Model Summary and ANOVA match olsrr", {
-  expect_equal(c(res$r, res$rsq, res$adjr, res$prsq, res$rmse, res$mse, res$cv),
+  expect_equal(unname(res$model_summary),
                c(0.9093053076, 0.8268361425, 0.808282872, 0.7678952553,
                  2.638930213, 6.963952669, 13.1351325), tolerance = 1e-8)
-  expect_equal(res$f, 44.56551986, tolerance = 1e-8)
-  expect_equal(res$p, 8.649587715e-11, tolerance = 1e-6)
-  expect_equal(c(res$df_model, res$df_error, res$df_total), c(3, 28, 31))
+  expect_equal(names(res$model_summary),
+               c("R", "R_Squared", "Adj_R_Squared", "Pred_R_Squared",
+                 "RMSE", "MSE", "Coef_Var"))
+  expect_equal(res$anova$F[1], 44.56551986, tolerance = 1e-8)
+  expect_equal(res$anova$Sig[1], 8.649587715e-11, tolerance = 1e-6)
+  expect_equal(res$anova$DF, c(3, 28, 31))
+  expect_equal(rownames(res$anova), c("Regression", "Residual", "Total"))
 })
 
 test_that("MSE in the Model Summary equals the ANOVA residual mean square", {
-  expect_equal(res$mse, res$sse / res$df_error)
-  expect_equal(res$rmse, sqrt(res$mse))
+  expect_equal(res$model_summary[["MSE"]], res$anova$Mean_Square[2])
+  expect_equal(res$anova$Mean_Square[2], res$anova$Sum_of_Squares[2] / res$anova$DF[2])
+  expect_equal(res$model_summary[["RMSE"]], sqrt(res$model_summary[["MSE"]]))
 })
 
 test_that("Parameter Estimates match olsrr", {
@@ -35,9 +40,10 @@ test_that("VIF and Tolerance match olsrr", {
   expect_equal(v$Variables, c("wt", "hp", "disp"))
 })
 
-test_that("reg_output() returns class reg_output with names of the variables", {
+test_that("reg_output() returns class reg_output with the model details", {
   expect_s3_class(res, "reg_output")
-  expect_equal(res$dependent, "mpg")
+  expect_equal(res$response, "mpg")
+  expect_equal(res$n_obs, 32)
   expect_equal(res$predictors, c("wt", "hp", "disp"))
   expect_identical(res$model, m)
 })

@@ -3,7 +3,8 @@
 #' Functions for teaching introductory statistics. Every function uses base R
 #' only, so updates to other packages cannot change the output.
 #'
-#' **Tables and graphs:** [freq_table()], [crosstab()], [pareto_chart()]
+#' **Tables and graphs:** [freq_table()], [grouped_freq_table()],
+#' [grouped_histogram()], [crosstab()], [pareto_chart()]
 #'
 #' **Descriptive statistics:** [describe_vars()], [describe_by()],
 #' [find_mode()]

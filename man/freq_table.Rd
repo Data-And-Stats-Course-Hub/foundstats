@@ -13,8 +13,9 @@ freq_table(
 }
 \arguments{
 \item{x}{the variable to summarize, for example \code{mtcars$cyl}. It can be
-text, a factor or numbers. Every different value gets its own row, so
-a numeric variable with many different values gives a very long table.}
+text, a factor or numbers. Every different value gets its own row. For
+a numeric variable with many different values, such as age or income,
+use \code{\link[=grouped_freq_table]{grouped_freq_table()}} to put the values into groups.}
 
 \item{sort}{the order of the categories: \code{"none"} (the default) keeps
 R's order, which is alphabetical for text, smallest to largest for
@@ -129,7 +130,8 @@ result <- freq_table(mtcars$cyl)
 result$Percent
 }
 \seealso{
-\code{\link[=crosstab]{crosstab()}} for a table of two variables, \code{\link[=pareto_chart]{pareto_chart()}} to
+\code{\link[=grouped_freq_table]{grouped_freq_table()}} for a numeric variable with many different
+values, \code{\link[=crosstab]{crosstab()}} for a table of two variables, \code{\link[=pareto_chart]{pareto_chart()}} to
 graph the sorted frequencies, \code{\link[=barplot]{barplot()}} for a bar chart, and
 \code{\link[=factor]{factor()}} to set the order of the categories.
 }

@@ -29,6 +29,8 @@ library(foundstats)
 |---|---|---|
 | Frequency table (frequency, relative, percent, cumulative) | `freq_table(x)` | `table()` + `prop.table()` + `cumsum()` + `addmargins()` chains, `epiDisplay::tab1()` |
 | Frequency table for a nominal variable (no cumulative columns) | `freq_table(x, cumulative = FALSE)` | `table()` + `prop.table()` |
+| Grouped frequency table for a numeric variable with many values | `grouped_freq_table(x, width = 10)` | `cut()` + `seq()` + `table()` chains |
+| Histogram with the same groups as the table | `grouped_histogram(x, width = 10)` | `hist()` with `breaks = seq()` and `right = FALSE` |
 | Crosstabulation with totals or proportions | `crosstab(row, col, percent = "row")` | `addmargins(table())`, `prop.table(table(), 1)` |
 | Pareto chart | `pareto_chart(x)` | `qcc::pareto.chart()` |
 | Descriptive statistics | `describe_vars(data)` | `psych::describe()`, the `sapply(..., function(x) c(n = ..., ...))` block |

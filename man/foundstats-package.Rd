@@ -10,7 +10,8 @@ Functions for teaching introductory statistics. Every function uses base R
 only, so updates to other packages cannot change the output.
 }
 \details{
-\strong{Tables and graphs:} \code{\link[=freq_table]{freq_table()}}, \code{\link[=crosstab]{crosstab()}}, \code{\link[=pareto_chart]{pareto_chart()}}
+\strong{Tables and graphs:} \code{\link[=freq_table]{freq_table()}}, \code{\link[=grouped_freq_table]{grouped_freq_table()}},
+\code{\link[=grouped_histogram]{grouped_histogram()}}, \code{\link[=crosstab]{crosstab()}}, \code{\link[=pareto_chart]{pareto_chart()}}
 
 \strong{Descriptive statistics:} \code{\link[=describe_vars]{describe_vars()}}, \code{\link[=describe_by]{describe_by()}},
 \code{\link[=find_mode]{find_mode()}}

@@ -6,8 +6,9 @@
 #' percents, and running totals. All calculations use base R only.
 #'
 #' @param x the variable to summarize, for example `mtcars$cyl`. It can be
-#'   text, a factor or numbers. Every different value gets its own row, so
-#'   a numeric variable with many different values gives a very long table.
+#'   text, a factor or numbers. Every different value gets its own row. For
+#'   a numeric variable with many different values, such as age or income,
+#'   use [grouped_freq_table()] to put the values into groups.
 #' @param sort the order of the categories: `"none"` (the default) keeps
 #'   R's order, which is alphabetical for text, smallest to largest for
 #'   numbers and the order of the levels for a factor; `"decreasing"` puts
@@ -82,7 +83,8 @@
 #' \item{Cum.Relative}{the cumulative relative frequencies, printed as
 #'   `Cum.Rel.Freq`; not included when `cumulative = FALSE`}
 #'
-#' @seealso [crosstab()] for a table of two variables, [pareto_chart()] to
+#' @seealso [grouped_freq_table()] for a numeric variable with many different
+#'   values, [crosstab()] for a table of two variables, [pareto_chart()] to
 #'   graph the sorted frequencies, [barplot()] for a bar chart, and
 #'   [factor()] to set the order of the categories.
 #'
@@ -123,6 +125,10 @@ freq_table <- function(x, sort = c("none", "decreasing", "increasing"),
   }
   counts <- table(x)
   if (length(counts) == 0) fs_stop("'x' has no values to count.")
+  if (is.numeric(x) && length(counts) > 15) {
+    message("This variable has ", length(counts), " different values. To put ",
+            "them into groups, use grouped_freq_table().")
+  }
   if (sort == "decreasing") counts <- counts[order(-counts, seq_along(counts))]
   if (sort == "increasing") counts <- counts[order(counts, seq_along(counts))]
 

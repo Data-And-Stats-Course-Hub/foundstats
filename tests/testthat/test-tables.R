@@ -15,6 +15,17 @@ test_that("freq_table sorts", {
   expect_equal(f, sort(f, decreasing = TRUE))
 })
 
+test_that("freq_table can leave out the cumulative columns", {
+  full <- freq_table(mtcars$cyl)
+  ft <- freq_table(mtcars$cyl, cumulative = FALSE)
+  expect_equal(names(ft), c("Category", "Frequency", "Relative", "Percent"))
+  expect_equal(ft$Frequency, full$Frequency)
+  expect_equal(ft$Percent, full$Percent)
+  expect_false(any(grepl("Cum", capture.output(print(ft)))))
+  expect_true(any(grepl("Cum.Freq", capture.output(print(full)))))
+  expect_error(freq_table(mtcars$cyl, cumulative = "no"), "TRUE or FALSE")
+})
+
 test_that("crosstab matches table() with margins and proportions", {
   ct <- crosstab(mtcars$cyl, mtcars$gear)
   expect_equal(unclass(ct), unclass(addmargins(table(mtcars$cyl, mtcars$gear, dnn = NULL))))

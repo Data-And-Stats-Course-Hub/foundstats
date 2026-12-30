@@ -14,6 +14,24 @@
 #'   `"increasing"`.
 #' @param digits Decimal places for the relative frequencies (default 4).
 #'   Percents are shown with 2 fewer decimals.
+#' @param cumulative Show the cumulative columns? `TRUE` (the default) or
+#'   `FALSE`. Use `FALSE` for a nominal variable; see Details.
+#'
+#' @details
+#' **When to use `cumulative = FALSE`.** A cumulative frequency counts the
+#' observations in a category *or lower*, so it only makes sense when the
+#' categories have an order:
+#'
+#' * **Ordinal or numeric variables** (e.g. education level, a rating, number
+#'   of cylinders): keep the cumulative columns. For text categories, set the
+#'   order first with `factor()`, because R lists them alphabetically.
+#' * **Nominal variables** (e.g. gender, payment method): use
+#'   `cumulative = FALSE`. "Cash or lower" has no meaning.
+#'
+#' The function cannot tell whether a variable is nominal, so this choice is
+#' yours. The one exception is `sort = "decreasing"`: there the cumulative
+#' columns show how much the largest categories cover together, as in a
+#' Pareto chart.
 #'
 #' @return A data frame (printed as a table). Missing values are left out,
 #'   with a message saying how many.
@@ -21,11 +39,19 @@
 #' # mtcars is a data set that comes with R; cyl = number of cylinders
 #' freq_table(mtcars$cyl)
 #' freq_table(mtcars$cyl, sort = "decreasing")
+#'
+#' # am = type of transmission, a nominal variable: no cumulative columns
+#' transmission <- factor(mtcars$am, levels = c(0, 1),
+#'                        labels = c("Automatic", "Manual"))
+#' freq_table(transmission, cumulative = FALSE)
 #' @export
 freq_table <- function(x, sort = c("none", "decreasing", "increasing"),
-                       digits = 4) {
+                       digits = 4, cumulative = TRUE) {
   fs_check_vector(x)
   sort <- match.arg(sort)
+  if (!is.logical(cumulative) || length(cumulative) != 1 || is.na(cumulative)) {
+    fs_stop("'cumulative' must be TRUE or FALSE (capital letters, no quotes).")
+  }
   if (sum(is.na(x)) > 0) {
     message(sum(is.na(x)), " missing value(s) were left out.")
   }
@@ -49,6 +75,7 @@ freq_table <- function(x, sort = c("none", "decreasing", "increasing"),
   total <- data.frame(Category = "Total", Frequency = n, Relative = 1,
                       Percent = 100, Cumulative = NA, Cum.Relative = NA)
   out <- rbind(out, total)
+  if (!cumulative) out <- out[, c("Category", "Frequency", "Relative", "Percent")]
   class(out) <- c("freq_table", "data.frame")
   attr(out, "digits") <- digits
   out
@@ -65,10 +92,12 @@ print.freq_table <- function(x, ...) {
     Frequency = fix(y$Frequency, 0),
     Rel.Freq = fix(y$Relative, d),
     Percent = fix(y$Percent, max(d - 2, 0)),
-    Cum.Freq = fix(y$Cumulative, 0),
-    Cum.Rel.Freq = fix(y$Cum.Relative, d),
     stringsAsFactors = FALSE
   )
+  if (!is.null(y$Cumulative)) {
+    out$Cum.Freq <- fix(y$Cumulative, 0)
+    out$Cum.Rel.Freq <- fix(y$Cum.Relative, d)
+  }
   print(out, row.names = FALSE, right = TRUE)
   invisible(x)
 }

@@ -4,7 +4,12 @@
 \alias{freq_table}
 \title{Frequency table for one variable}
 \usage{
-freq_table(x, sort = c("none", "decreasing", "increasing"), digits = 4)
+freq_table(
+  x,
+  sort = c("none", "decreasing", "increasing"),
+  digits = 4,
+  cumulative = TRUE
+)
 }
 \arguments{
 \item{x}{A variable, e.g. \code{BankSalaries$JobGrade}.}
@@ -16,6 +21,9 @@ is alphabetical for text and the factor order for a factor),
 
 \item{digits}{Decimal places for the relative frequencies (default 4).
 Percents are shown with 2 fewer decimals.}
+
+\item{cumulative}{Show the cumulative columns? \code{TRUE} (the default) or
+\code{FALSE}. Use \code{FALSE} for a nominal variable; see Details.}
 }
 \value{
 A data frame (printed as a table). Missing values are left out,
@@ -29,9 +37,30 @@ frequency, with a Total row.
 \details{
 This is a shortcut. The same numbers come from the base R commands
 \code{table()}, \code{prop.table()}, \code{cumsum()} and \code{addmargins()}.
+
+\strong{When to use \code{cumulative = FALSE}.} A cumulative frequency counts the
+observations in a category \emph{or lower}, so it only makes sense when the
+categories have an order:
+\itemize{
+\item \strong{Ordinal or numeric variables} (e.g. education level, a rating, number
+of cylinders): keep the cumulative columns. For text categories, set the
+order first with \code{factor()}, because R lists them alphabetically.
+\item \strong{Nominal variables} (e.g. gender, payment method): use
+\code{cumulative = FALSE}. "Cash or lower" has no meaning.
+}
+
+The function cannot tell whether a variable is nominal, so this choice is
+yours. The one exception is \code{sort = "decreasing"}: there the cumulative
+columns show how much the largest categories cover together, as in a
+Pareto chart.
 }
 \examples{
 # mtcars is a data set that comes with R; cyl = number of cylinders
 freq_table(mtcars$cyl)
 freq_table(mtcars$cyl, sort = "decreasing")
+
+# am = type of transmission, a nominal variable: no cumulative columns
+transmission <- factor(mtcars$am, levels = c(0, 1),
+                       labels = c("Automatic", "Manual"))
+freq_table(transmission, cumulative = FALSE)
 }

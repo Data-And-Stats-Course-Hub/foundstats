@@ -2,7 +2,7 @@
 % Please edit documentation in R/tables.R
 \name{freq_table}
 \alias{freq_table}
-\title{Frequency table for one variable}
+\title{Frequency Table for One Variable}
 \usage{
 freq_table(
   x,
@@ -12,55 +12,124 @@ freq_table(
 )
 }
 \arguments{
-\item{x}{A variable, e.g. \code{BankSalaries$JobGrade}.}
+\item{x}{the variable to summarize, for example \code{mtcars$cyl}. It can be
+text, a factor or numbers. Every different value gets its own row, so
+a numeric variable with many different values gives a very long table.}
 
-\item{sort}{How to order the categories: \code{"none"} (the order R uses, which
-is alphabetical for text and the factor order for a factor),
-\code{"decreasing"} (most frequent first, as in a Pareto chart) or
-\code{"increasing"}.}
+\item{sort}{the order of the categories: \code{"none"} (the default) keeps
+R's order, which is alphabetical for text, smallest to largest for
+numbers and the order of the levels for a factor; \code{"decreasing"} puts
+the most frequent category first; \code{"increasing"} puts the least
+frequent category first.}
 
-\item{digits}{Decimal places for the relative frequencies (default 4).
-Percents are shown with 2 fewer decimals.}
+\item{digits}{the number of decimal places for the relative frequencies.
+Defaults to 4. Percents are shown with 2 fewer decimal places.}
 
-\item{cumulative}{Show the cumulative columns? \code{TRUE} (the default) or
-\code{FALSE}. Use \code{FALSE} for a nominal variable; see Details.}
+\item{cumulative}{whether to show the two cumulative columns: \code{TRUE}
+(the default) or \code{FALSE}. Use \code{FALSE} for a nominal variable; see
+\emph{Cumulative columns} below.}
 }
 \value{
-A data frame (printed as a table). Missing values are left out,
-with a message saying how many.
+A data frame of class \code{"freq_table"}, with one row per category
+and a last row for the total. Printing it shows the table. Each column
+can also be taken out by name, for example \code{result$Percent}. Some of
+the names are different from the printed headings:
+\item{Category}{the categories, with \code{Total} last}
+\item{Frequency}{the frequencies}
+\item{Relative}{the relative frequencies, printed as \code{Rel.Freq}}
+\item{Percent}{the percent frequencies}
+\item{Cumulative}{the cumulative frequencies, printed as \code{Cum.Freq}; not
+included when \code{cumulative = FALSE}}
+\item{Cum.Relative}{the cumulative relative frequencies, printed as
+\code{Cum.Rel.Freq}; not included when \code{cumulative = FALSE}}
 }
 \description{
-Builds a complete frequency distribution in one step: frequency, relative
-frequency, percent frequency, cumulative frequency and cumulative relative
-frequency, with a Total row.
+Takes one variable and prints its frequency distribution: how many
+observations fall in each category, the same counts as proportions and
+percents, and running totals. All calculations use base R only.
 }
 \details{
-This is a shortcut. The same numbers come from the base R commands
-\code{table()}, \code{prop.table()}, \code{cumsum()} and \code{addmargins()}.
+\strong{Reading the output}
 
-\strong{When to use \code{cumulative = FALSE}.} A cumulative frequency counts the
-observations in a category \emph{or lower}, so it only makes sense when the
-categories have an order:
+Each row is one category of the variable, and the last row is the total.
+In the formulas below, n is the number of observations in the table. The
+examples come from \code{freq_table(mtcars$cyl)}, the number of cylinders in
+32 cars, and describe the row for 6 cylinders.
 \itemize{
-\item \strong{Ordinal or numeric variables} (e.g. education level, a rating, number
-of cylinders): keep the cumulative columns. For text categories, set the
-order first with \code{factor()}, because R lists them alphabetically.
-\item \strong{Nominal variables} (e.g. gender, payment method): use
-\code{cumulative = FALSE}. "Cash or lower" has no meaning.
+\item \code{Category}: the values the variable can take, one per row.
+\item \code{Frequency}: the number of observations in the category. A frequency of
+7 means 7 of the 32 cars have 6 cylinders. The frequencies add up to n.
+\item \code{Rel.Freq}: the relative frequency, the proportion of all observations
+that are in the category, Frequency / n. Here 7 / 32 = 0.2188. It runs
+from 0 to 1, and the relative frequencies add up to 1.
+\item \code{Percent}: the percent frequency, the relative frequency written as a
+percent, Rel.Freq x 100. About 21.88\% of the cars have 6 cylinders. The
+percents add up to 100.
+\item \code{Cum.Freq}: the cumulative frequency, the number of observations in the
+category and all the rows above it. Here 11 + 7 = 18, so 18 cars have
+6 cylinders or fewer. The last category always reaches n.
+\item \code{Cum.Rel.Freq}: the cumulative relative frequency, the proportion of
+observations in the category and all the rows above it, Cum.Freq / n.
+Here 18 / 32 = 0.5625, so 56.25\% of the cars have 6 cylinders or fewer.
+The last category always reaches 1.
+\item \code{Total} (last row): n, the number of observations counted. The
+cumulative columns are blank here because a running total has no total
+of its own.
+}
+
+Relative frequencies and percents are rounded for display, so adding the
+printed values by hand can give a total slightly different from 1 or 100.
+Missing values are left out, and a message says how many; n counts only
+the observations that remain.
+
+The same numbers come from the base R commands \code{\link[=table]{table()}},
+\code{\link[=prop.table]{prop.table()}}, \code{\link[=cumsum]{cumsum()}} and \code{\link[=addmargins]{addmargins()}}.
+}
+\section{Cumulative columns}{
+
+"This category or lower" only makes sense when the categories have an
+order, so whether to keep the cumulative columns depends on the variable:
+\itemize{
+\item \emph{Ordinal or numeric variables} (such as education level, a rating or
+the number of cylinders): keep them. For text categories, set the order
+first with \code{\link[=factor]{factor()}}, because R lists text alphabetically.
+\item \emph{Nominal variables} (such as eye color or payment method): leave them
+out with \code{cumulative = FALSE}, because "cash or lower" has no meaning.
 }
 
 The function cannot tell whether a variable is nominal, so this choice is
-yours. The one exception is \code{sort = "decreasing"}: there the cumulative
-columns show how much the largest categories cover together, as in a
-Pareto chart.
+yours. The one exception is \code{sort = "decreasing"}. There the cumulative
+columns show how much the most frequent categories cover together, as in
+a Pareto chart, which is useful for nominal variables too.
 }
+
 \examples{
-# mtcars is a data set that comes with R; cyl = number of cylinders
+# mtcars is a data set that comes with R
+# A numeric variable with few values: number of cylinders (cyl)
 freq_table(mtcars$cyl)
+
+# Most frequent category first
 freq_table(mtcars$cyl, sort = "decreasing")
 
-# am = type of transmission, a nominal variable: no cumulative columns
+# A nominal variable (am: 0 = automatic, 1 = manual): no cumulative columns
 transmission <- factor(mtcars$am, levels = c(0, 1),
                        labels = c("Automatic", "Manual"))
 freq_table(transmission, cumulative = FALSE)
+
+# An ordinal variable: set the order of the categories first
+rating <- c("Good", "Poor", "Fair", "Good", "Excellent", "Good", "Fair")
+rating <- factor(rating, levels = c("Poor", "Fair", "Good", "Excellent"))
+freq_table(rating)
+
+# Fewer decimal places
+freq_table(mtcars$cyl, digits = 2)
+
+# Save the table to use one column later
+result <- freq_table(mtcars$cyl)
+result$Percent
+}
+\seealso{
+\code{\link[=crosstab]{crosstab()}} for a table of two variables, \code{\link[=pareto_chart]{pareto_chart()}} to
+graph the sorted frequencies, \code{\link[=barplot]{barplot()}} for a bar chart, and
+\code{\link[=factor]{factor()}} to set the order of the categories.
 }
